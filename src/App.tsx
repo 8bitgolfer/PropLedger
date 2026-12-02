@@ -13,6 +13,7 @@ import { NOV24_FINAL_RESULTS } from './nov24Verified'
 import { NOV25_WATCHLIST } from './nov25Watchlist'
 import { NOV25_FINAL_RESULTS } from './nov25Verified'
 import { LATE_DISCUSSION_WATCHLIST } from './lateDiscussionWatchlist'
+import { DEC01_FINAL_RESULTS } from './dec01Verified'
 import PickInsights, { historicalBaseline, type InsightFeed } from './PickInsights'
 import { Activity, BarChart3, CalendarDays, Check, ChevronLeft, ChevronRight, Download, FileUp, Plus, RefreshCw, Target, Trash2, X } from 'lucide-react'
 
@@ -71,7 +72,7 @@ function reconcileKnownResults(rows:Pick[]):Pick[]{
  const graded=rows.map(p=>{
   // Preserve manual grades and historical finals. Never turn void into loss.
   if(p.actual!==null||p.status==='win'||p.status==='loss'||p.status==='push'||p.status==='void')return p
-  const verified=[...NOV17_FINAL_RESULTS,...NOV18_FINAL_RESULTS,...NOV19_FINAL_RESULTS,...NOV20_FINAL_RESULTS,...NOV24_FINAL_RESULTS,...NOV25_FINAL_RESULTS].find(r=>
+  const verified=[...NOV17_FINAL_RESULTS,...NOV18_FINAL_RESULTS,...NOV19_FINAL_RESULTS,...NOV20_FINAL_RESULTS,...NOV24_FINAL_RESULTS,...NOV25_FINAL_RESULTS,...DEC01_FINAL_RESULTS].find(r=>
    p.date===r.date&&normalize(p.player)===normalize(r.player)&&
    p.market===r.market&&p.side===r.side&&p.line===r.line
   )
