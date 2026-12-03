@@ -13,6 +13,7 @@ import { NOV24_FINAL_RESULTS } from './nov24Verified'
 import { NOV25_WATCHLIST } from './nov25Watchlist'
 import { NOV25_FINAL_RESULTS } from './nov25Verified'
 import { LATE_DISCUSSION_WATCHLIST } from './lateDiscussionWatchlist'
+import { DEC02_WATCHLIST } from './dec02Watchlist'
 import { DEC01_FINAL_RESULTS } from './dec01Verified'
 import PickInsights, { historicalBaseline, type InsightFeed } from './PickInsights'
 import { Activity, BarChart3, CalendarDays, Check, ChevronLeft, ChevronRight, Download, FileUp, Plus, RefreshCw, Target, Trash2, X } from 'lucide-react'
@@ -29,6 +30,7 @@ const NOV20_IMPORT_KEY = 'propledger-nov20-discussion-v1'
 const NOV24_IMPORT_KEY = 'propledger-nov24-discussion-v1'
 const NOV25_IMPORT_KEY = 'propledger-nov25-discussion-v1'
 const LATE_DISCUSSION_IMPORT_KEY = 'propledger-late-nov-dec01-discussion-v1'
+const DEC02_IMPORT_KEY = 'propledger-dec02-discussion-v1'
 type NBAPlayer = { id: string; name: string; team: string; teamId?: string; points: number; rebounds: number; assists: number; threes: number; steals: number | null; blocks: number | null; pra: number; pa: number; pr: number; ra: number }
 type Team = { id: string; abbreviation: string; name: string }
 type ScheduleGame = { id: string; date: string; tipoff: string; teams: Team[]; completed: boolean }
@@ -141,6 +143,14 @@ function mergeLateDiscussionWatchlist(rows:Pick[]):Pick[]{
  ).map(p=>({...p} as Pick))
  return additions.length?[...additions,...rows]:rows
 }
+function mergeDec02Watchlist(rows:Pick[]):Pick[]{
+ const ids=new Set(rows.map(p=>p.id))
+ const lines=new Set(rows.map(p=>[p.date,normalize(p.player),p.market,p.side,p.line].join('|')))
+ const additions=DEC02_WATCHLIST.filter(p=>
+  !ids.has(p.id)&&!lines.has([p.date,normalize(p.player),p.market,p.side,p.line].join('|'))
+ ).map(p=>({...p} as Pick))
+ return additions.length?[...additions,...rows]:rows
+}
 function load():Pick[]{
  try{
   const raw=localStorage.getItem(KEY)
@@ -183,6 +193,11 @@ function load():Pick[]{
   if(localStorage.getItem(LATE_DISCUSSION_IMPORT_KEY)!=='done'){
    merged=mergeLateDiscussionWatchlist(merged)
    localStorage.setItem(LATE_DISCUSSION_IMPORT_KEY,'done')
+  }
+  // December 2 retrospective research lines import once, preserving deletions and manual grades.
+  if(localStorage.getItem(DEC02_IMPORT_KEY)!=='done'){
+   merged=mergeDec02Watchlist(merged)
+   localStorage.setItem(DEC02_IMPORT_KEY,'done')
   }
   const graded=reconcileKnownResults(merged)
   if(graded!==current)localStorage.setItem(KEY,JSON.stringify(graded))
