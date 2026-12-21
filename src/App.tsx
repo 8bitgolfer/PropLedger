@@ -432,7 +432,6 @@ function App(){
    <div className="pl-section-name">{screen==='results'?'Daily Results Calendar':screen==='picks'?'Picks':'Analytics'}</div>
    <nav className="pl-nav" aria-label="Main navigation">
     <button className={screen==='results'?'active':''} onClick={()=>setScreen('results')}><CalendarDays size={18}/> Results</button>
-    <button className={screen==='picks'?'active':''} onClick={()=>setScreen('picks')}><Target size={18}/> Picks</button>
     <button className={screen==='analytics'?'active':''} onClick={()=>setScreen('analytics')}><BarChart3 size={18}/> Analytics</button>
    </nav>
   </header>
